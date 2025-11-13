@@ -5,30 +5,32 @@ import user_icon from "../Assets/person.png";
 import email_icon from "../Assets/email.png";
 import password_icon from "../Assets/password.png";
 
-const LoginSignup = () => {
+function LoginSignup() {
   const [action, setAction] = useState("Login");
-
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+ 
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    password: "",
+  });
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
     if (action === "Sign Up") {
-      console.log("Name:", name);
-      console.log("Email:", email);
-      console.log("Password:", password);
-      alert(`Account created successfully for ${name}!`);
+     console.log(formData);
+      alert(`Account created successfully for ${formData.name}!`);
     } else {
-      console.log("Email:", email);
-      console.log("Password:", password);
-      alert(`Welcome back, ${email}!`);
+      console.log("Email:", formData.email);
+      console.log("Password:", formData.password);
+      alert(`Welcome back, ${formData.email}!`);
     }
 
-    setName("");
-    setEmail("");
-    setPassword("");
+    setFormData({
+      name: "",
+      email: "",
+      password: "",
+    });
   };
 
   return (
@@ -45,8 +47,8 @@ const LoginSignup = () => {
               <input
                 type="text"
                 placeholder="Full Name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
+                value={formData.name}
+                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 required
               />
             </div>
@@ -57,8 +59,8 @@ const LoginSignup = () => {
             <input
               type="email"
               placeholder="Email Address"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              value={formData.email}
+              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
               required
             />
           </div>
@@ -68,8 +70,8 @@ const LoginSignup = () => {
             <input
               type="password"
               placeholder="Password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              value={formData.password}
+              onChange={(e) => setFormData({ ...formData, password: e.target.value })}
               required
             />
           </div>
